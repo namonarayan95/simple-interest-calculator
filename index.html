@@ -2,76 +2,292 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simple Interest Calculator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #eef2f7;
-            display: flex;
-            justify-content: center;
-            padding: 40px 15px;
-        }
+<title>Smart Interest Calculator</title>
 
-        .calculator {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            width: 320px;
-            box-shadow: 0 4px 15px #0002;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        input, button {
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0;
-            box-sizing: border-box;
-        }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 
-        button {
-            background: #2563eb;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-    </style>
+    background: linear-gradient(
+        -45deg,
+        #0f172a,
+        #312e81,
+        #6d28d9,
+        #0e7490
+    );
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.calculator {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    border-radius: 24px;
+
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: white;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #ddd6fe;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 17px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    outline: none;
+
+    background: rgba(255,255,255,0.14);
+    color: white;
+    font-size: 16px;
+}
+
+input::placeholder {
+    color: #ddd6fe;
+}
+
+input:focus {
+    border-color: #c4b5fd;
+    box-shadow: 0 0 0 3px rgba(196,181,253,0.2);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.calculate {
+    background: linear-gradient(90deg, #a78bfa, #6366f1);
+    color: white;
+}
+
+.calculate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #6366f166;
+}
+
+.reset {
+    margin-top: 10px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.reset:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.result {
+    display: none;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    line-height: 2;
+}
+
+.result h3 {
+    color: #ddd6fe;
+    font-size: 14px;
+}
+
+.amount {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.error {
+    color: #fecaca;
+    font-weight: bold;
+}
+
+.formula {
+    text-align: center;
+    color: #ddd6fe;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+footer {
+    text-align: center;
+    color: #ddd6fe;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+@media (max-width: 450px) {
+    .calculator {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+</style>
 </head>
 
 <body>
-    <div class="calculator">
-        <h2>Simple Interest Calculator</h2>
 
-        <input type="number" id="p" placeholder="Principal">
-        <input type="number" id="r" placeholder="Rate (%)">
-        <input type="number" id="t" placeholder="Time (Years)">
+<div class="calculator">
 
-        <button onclick="calculate()">Calculate</button>
-
-        <h3 id="result"></h3>
+    <div class="header">
+        <div class="icon">💰</div>
+        <h1>Interest Calculator</h1>
+        <p class="subtitle">
+            Calculate your simple interest instantly
+        </p>
     </div>
 
-    <script>
-        function calculate() {
-            let p = Number(document.getElementById("p").value);
-            let r = Number(document.getElementById("r").value);
-            let t = Number(document.getElementById("t").value);
+    <label for="p">Principal Amount (₹)</label>
+    <input type="number" id="p" placeholder="e.g. 10000" min="0" step="any">
 
-            if (p <= 0 || r < 0 || t <= 0) {
-                document.getElementById("result").innerHTML =
-                    "Enter valid values!";
-                return;
-            }
+    <label for="r">Rate of Interest (%)</label>
+    <input type="number" id="r" placeholder="e.g. 5" min="0" step="any">
 
-            let si = (p * r * t) / 100;
-            let total = p + si;
+    <label for="t">Time (Years)</label>
+    <input type="number" id="t" placeholder="e.g. 2" min="0" step="any">
 
-            document.getElementById("result").innerHTML =
-                "Simple Interest: ₹" + si.toFixed(2) +
-                "<br>Total Amount: ₹" + total.toFixed(2);
-        }
-    </script>
+    <button class="calculate" onclick="calculate()">
+        Calculate Interest →
+    </button>
+
+    <button class="reset" onclick="resetCalculator()">
+        ↻ Reset Calculator
+    </button>
+
+    <div class="result" id="result"></div>
+
+    <div class="formula">
+        Formula: SI = (P × R × T) / 100
+    </div>
+
+    <footer>
+        Made with ❤️ using HTML, CSS & JavaScript
+    </footer>
+
+</div>
+
+<script>
+function calculate() {
+
+    let pInput = document.getElementById("p").value;
+    let rInput = document.getElementById("r").value;
+    let tInput = document.getElementById("t").value;
+
+    let result = document.getElementById("result");
+
+    let p = Number(pInput);
+    let r = Number(rInput);
+    let t = Number(tInput);
+
+    result.style.display = "block";
+
+    if (
+        pInput === "" || rInput === "" || tInput === "" ||
+        !Number.isFinite(p) ||
+        !Number.isFinite(r) ||
+        !Number.isFinite(t) ||
+        p <= 0 || r < 0 || t <= 0
+    ) {
+        result.innerHTML =
+            '<div class="error">⚠ Please enter valid values!</div>';
+        return;
+    }
+
+    let si = (p * r * t) / 100;
+    let total = p + si;
+
+    result.innerHTML = `
+        <h3>Simple Interest</h3>
+        <div class="amount">₹${si.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })}</div>
+
+        <br>
+
+        <h3>Total Amount</h3>
+        <div class="amount">₹${total.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })}</div>
+    `;
+}
+
+function resetCalculator() {
+
+    document.getElementById("p").value = "";
+    document.getElementById("r").value = "";
+    document.getElementById("t").value = "";
+
+    let result = document.getElementById("result");
+    result.innerHTML = "";
+    result.style.display = "none";
+}
+</script>
+
 </body>
 </html>
