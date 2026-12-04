@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Interest Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .calculator {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 320px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <h2>Simple Interest Calculator</h2>
+
+        <input type="number" id="p" placeholder="Principal">
+        <input type="number" id="r" placeholder="Rate (%)">
+        <input type="number" id="t" placeholder="Time (Years)">
+
+        <button onclick="calculate()">Calculate</button>
+
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        function calculate() {
+            let p = Number(document.getElementById("p").value);
+            let r = Number(document.getElementById("r").value);
+            let t = Number(document.getElementById("t").value);
+
+            if (p <= 0 || r < 0 || t <= 0) {
+                document.getElementById("result").innerHTML =
+                    "Enter valid values!";
+                return;
+            }
+
+            let si = (p * r * t) / 100;
+            let total = p + si;
+
+            document.getElementById("result").innerHTML =
+                "Simple Interest: ₹" + si.toFixed(2) +
+                "<br>Total Amount: ₹" + total.toFixed(2);
+        }
+    </script>
+</body>
+</html>
